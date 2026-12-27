@@ -1,0 +1,33 @@
+#!/bin/sh
+STATE="${XDG_RUNTIME_DIR:-/tmp}/elish-power-btn.state"
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/elish-power-btn.pid"
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+export PATH="$OMARCHY_PATH/bin:$PATH"
+
+case "$1" in
+  press)
+    if [ -f "$PIDFILE" ]; then
+      kill "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null || true
+    fi
+    echo "waiting" > "$STATE"
+    (
+      sleep 0.6
+      if [ "$(cat "$STATE" 2>/dev/null)" = "waiting" ]; then
+        echo "long" > "$STATE"
+        omarchy-menu toggle system >/dev/null 2>&1 &
+      fi
+    ) &
+    echo $! > "$PIDFILE"
+    ;;
+  release)
+    ST="$(cat "$STATE" 2>/dev/null)"
+    rm -f "$STATE"
+    if [ -f "$PIDFILE" ]; then
+      kill "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null || true
+      rm -f "$PIDFILE"
+    fi
+    if [ "$ST" = "waiting" ]; then
+      omarchy-system-lock >/dev/null 2>&1 || true
+    fi
+    ;;
+esac

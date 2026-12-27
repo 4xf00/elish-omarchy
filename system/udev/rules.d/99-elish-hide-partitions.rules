@@ -1,0 +1,4 @@
+# Hide internal Xiaomi Pad 5 Pro (elish) UFS partitions (1d84000.ufshc) from file managers / udisks2.
+# External USB drives and SD cards are unaffected and appear normally.
+SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", DEVPATH=="*/1d84000.ufshc/*", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", DEVPATH=="*/1d84000.ufshc/*", ENV{UDISKS_IGNORE}="1"

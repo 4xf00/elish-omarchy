@@ -1,0 +1,10 @@
+# Proprietary firmware & private files — never commit
+*.mdt
+*.b0[0-9]
+*.img
+*.img.xz
+*.img.zst
+*.keyring
+*.pub
+id_*
+.DS_Store

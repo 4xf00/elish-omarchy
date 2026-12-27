@@ -1,0 +1,5 @@
+#!/bin/sh
+# Delay the DWC3 unbind/bind until after user.slice and Hyprland have thawed.
+if [ "$1" = "post" ]; then
+    systemd-run --no-block --on-active=3s /usr/local/bin/elish-rebind-keyboard
+fi

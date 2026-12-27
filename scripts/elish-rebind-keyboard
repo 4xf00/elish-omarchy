@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -e /sys/bus/platform/drivers/dwc3/a800000.usb ]; then
+    echo a800000.usb > /sys/bus/platform/drivers/dwc3/unbind
+    sleep 1
+    echo a800000.usb > /sys/bus/platform/drivers/dwc3/bind
+fi

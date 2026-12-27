@@ -1,0 +1,2 @@
+# Disable USB autosuspend for Xiaomi Pad Keyboard (3206:3ffc) and its xHCI root hub
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="3206", ATTR{idProduct}=="3ffc", ATTR{power/control}="on"
